@@ -55,6 +55,9 @@ h2.script{font-size:clamp(40px,7vw,56px);margin:0 0 6px}
 #gate .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #music{position:fixed;top:14px;right:14px;z-index:10;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--deep);cursor:pointer;display:none}
 #music.on{display:grid;place-items:center}
+#music.playing{background:#e8b44c;color:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:#23875b;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none}
+#toast.on{display:block}
 
 /* portada */
 .hero{min-height:min(100svh,860px);display:grid;place-items:center;text-align:center;color:#fff;padding:80px 18px 140px;position:relative;overflow:hidden;background:#7cc79b}
@@ -147,7 +150,8 @@ footer .script{color:#fff;font-size:48px}
   </div>
 </div>
 <button id="music" aria-label="Pausar o reanudar la música">♪</button>
-<audio id="song" loop preload="none"></audio>
+<audio id="song" loop preload="auto" playsinline><source src="media/conmigo-siempre-va.mp3" type="audio/mpeg"></audio>
+<div id="toast" role="status"></div>
 
 <header class="hero">
   <video class="bgv" src="media/montana.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -280,17 +284,32 @@ footer .script{color:#fff;font-size:48px}
     }
   }
   const gate = $("gate"), song = $("song"), music = $("music");
-  if (SONG) song.src = SONG; else $("withMusic").style.display = "none";
+  if (!SONG) $("withMusic").style.display = "none";
 
+  const toast = $("toast");
+  let wantMusic = false;
+  const tryPlay = () => {
+    const p = song.play();
+    if (p && p.then) p.then(() => { toast.classList.remove("on"); }).catch(() => {
+      toast.textContent = "Toca ♪ arriba para escuchar la música";
+      toast.classList.add("on");
+    });
+  };
+  song.addEventListener("playing", () => { music.classList.add("playing"); toast.classList.remove("on"); });
+  song.addEventListener("pause", () => music.classList.remove("playing"));
   const enter = withMusic => {
     gate.classList.add("out");
     if (withMusic && SONG) {
-      song.play().then(() => music.classList.add("on")).catch(() => {});
+      wantMusic = true;
+      music.classList.add("on");
+      tryPlay();
     }
   };
   $("withMusic").addEventListener("click", () => enter(true));
   $("noMusic").addEventListener("click", () => enter(false));
-  music.addEventListener("click", () => { if (song.paused) song.play().catch(() => {}); else song.pause(); });
+  music.addEventListener("click", e => { e.stopPropagation(); if (song.paused) tryPlay(); else song.pause(); });
+  // si el celular la bloqueó, el siguiente toque en la página la vuelve a intentar
+  document.addEventListener("click", () => { if (wantMusic && song.paused && song.currentTime === 0) tryPlay(); });
 
   const gal = $("gal");
   const step = d => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 14), behavior: "smooth"});
