@@ -128,6 +128,12 @@ label.opt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(-
 .done{display:none;text-align:center}
 .done.on{display:block}
 .done pre{white-space:pre-wrap;text-align:left;background:var(--bg);border-radius:12px;padding:14px;font:15px/1.5 "Nunito Sans",sans-serif;border:1px solid var(--line)}
+.join{max-width:560px;margin:0 auto;text-align:center;display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,34px)}
+.btn.wa{min-height:58px;font-size:17px;background:#25a85a;padding:0 30px}
+.present{text-align:left;background:var(--mist);border-radius:16px;padding:16px 20px}
+.present h3{margin:0 0 6px;font-size:17px;color:var(--deep)}
+.present ul{margin:0;padding-left:20px;color:var(--soft)}
+.link{overflow-wrap:anywhere;color:var(--deep);font-weight:600}
 footer{text-align:center;padding:48px 18px 60px;background:linear-gradient(160deg,#23875b,#54b880);color:#fff}
 footer .script{color:#fff;font-size:48px}
 @media(max-width:600px){.trio{grid-template-columns:minmax(0,1fr)}.naz{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;margin:0 auto;width:100%}}
@@ -231,29 +237,20 @@ footer .script{color:#fff;font-size:48px}
 <section class="band" id="unete">
   <div class="wrap">
     <h2 class="script">¿Caminas conmigo?</h2>
-    <p class="sub">Déjame tus datos y te sumo al grupo de WhatsApp.</p>
+    <p class="sub">Entra al grupo de WhatsApp de 5K en SILENCIO.</p>
   </div>
-  <form id="f" novalidate>
-    <label class="f">Nombre<input type="text" id="nombre" autocomplete="name" required></label>
-    <label class="f">¿Cómo quieres que te llame?<span class="hint">Tu apodo o como te guste que te digan.</span><input type="text" id="apodo"></label>
-    <label class="f">Número de WhatsApp<span class="hint">Con el código de tu país, por ejemplo +506 8888 8888.</span><input type="tel" id="numero" autocomplete="tel" inputmode="tel" required></label>
-    <label class="f">Lugar<span class="hint">Tu ciudad, pueblo o zona.</span><input type="text" id="lugar" required></label>
-    <label class="f">País<input type="text" id="pais" autocomplete="country-name" required></label>
-    <fieldset>
-      <legend>¿Cómo vas a caminar?</legend>
-      <label class="opt"><input type="radio" name="modo" value="Estamos cerca: quiero caminar contigo cuando se pueda"><span><b>Estamos cerca</b><br><span class="hint">Quiero caminar contigo cuando se pueda.</span></span></label>
-      <label class="opt"><input type="radio" name="modo" value="Hago mis 5K por mi cuenta"><span><b>Por mi cuenta</b><br><span class="hint">Hago mis 5 km donde vivo o a otra hora.</span></span></label>
-    </fieldset>
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn" type="submit">Quiero sumarme</button>
-  </form>
-  <div class="done wrap" id="done">
-    <h2 class="script">¡Gracias por sumarte!</h2>
-    <p class="sub" id="doneMsg"></p>
-    <p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
-    <p class="hint">Si WhatsApp no se abre, copia tus datos y mándamelos:</p>
-    <pre id="txt"></pre>
-    <p><button class="btn ghost" id="copy" type="button">Copiar mis datos</button></p>
+  <div class="join">
+    <a class="btn wa" href="https://chat.whatsapp.com/Ie4Av0PrxF2H442ueeea50" target="_blank" rel="noopener">Unirme al grupo de WhatsApp</a>
+    <p class="hint">Si el grupo te pide enviar una solicitud, tranquila: en cuanto la vea, te acepto.</p>
+    <div class="present">
+      <h3>Al entrar, preséntate</h3>
+      <ul>
+        <li>Tu nombre y cómo quieres que te llamemos</li>
+        <li>De dónde eres (lugar y país)</li>
+        <li>Si caminas cerca de mí o haces tus 5K por tu cuenta</li>
+      </ul>
+    </div>
+    <p class="hint">Si el botón no abre WhatsApp, copia este enlace: <span class="link">https://chat.whatsapp.com/Ie4Av0PrxF2H442ueeea50</span></p>
   </div>
 </section>
 
@@ -264,8 +261,6 @@ footer .script{color:#fff;font-size:48px}
 
 <script>
 {
-  // Número de WhatsApp de Naz, solo dígitos con código de país (ej. 5068888888). Vacío = falta.
-  const NAZ_WA = "50684714168";
   // Archivo de la canción (MP3) cuando esté. Vacío = sin música.
   const SONG = "media/conmigo-siempre-va.mp3";
 
@@ -317,40 +312,7 @@ footer .script{color:#fff;font-size:48px}
   $("next").addEventListener("click", () => step(1));
   gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
-  $("f").addEventListener("submit", e => {
-    e.preventDefault();
-    const v = id => $(id).value.trim();
-    const modo = document.querySelector("input[name=modo]:checked");
-    const faltan = [];
-    if (!v("nombre")) faltan.push("tu nombre");
-    if (v("numero").replace(/\D/g, "").length < 7) faltan.push("tu número con código de país");
-    if (!v("lugar")) faltan.push("tu lugar");
-    if (!v("pais")) faltan.push("tu país");
-    if (!modo) faltan.push("cómo vas a caminar");
-    if (faltan.length) { $("err").textContent = "Falta " + faltan.join(", ") + "."; return; }
-    $("err").textContent = "";
-    const texto = "Hola, Naz. Quiero sumarme a 5K en SILENCIO.\n" +
-      "Nombre: " + v("nombre") + "\n" +
-      "Me puedes llamar: " + (v("apodo") || v("nombre")) + "\n" +
-      "Número: " + v("numero") + "\n" +
-      "Lugar: " + v("lugar") + "\n" +
-      "País: " + v("pais") + "\n" +
-      "Cómo voy a caminar: " + modo.value;
-    $("txt").textContent = texto;
-    $("doneMsg").textContent = "Toca el botón para mandarme tus datos por WhatsApp, " + (v("apodo") || v("nombre")) + ".";
-    const wa = $("wa");
-    if (NAZ_WA) wa.href = "https://wa.me/" + NAZ_WA + "?text=" + encodeURIComponent(texto);
-    else { wa.removeAttribute("href"); wa.style.opacity = ".5"; wa.textContent = "WhatsApp (falta el número de Naz)"; }
-    $("f").style.display = "none";
-    $("done").classList.add("on");
-    $("done").scrollIntoView({behavior: "smooth", block: "start"});
-  });
 
-  $("copy").addEventListener("click", () => {
-    navigator.clipboard.writeText($("txt").textContent)
-      .then(() => { $("copy").textContent = "Copiado"; })
-      .catch(() => { $("copy").textContent = "Selecciona el texto y cópialo"; });
-  });
 }
 </script>
 </body>
