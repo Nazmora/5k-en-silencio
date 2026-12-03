@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5K en SILENCIO</title>
+<meta name="description" content="Caminatas diarias de 5 km, a tu ritmo, para estar contigo misma, con Dios y con la vida. Comunidad exclusiva para mujeres.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5K en SILENCIO">
+<meta property="og:description" content="Caminatas diarias de 5 km, a tu ritmo. Comunidad exclusiva para mujeres. Súmate.">
+<meta property="og:image" content="https://nazmora.github.io/5k-en-silencio/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nazmora.github.io/5k-en-silencio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, serena, con aire; como una invitación hecha a mano.
+   IDEA: un sendero de 5 km que baja por la página, con mojones en el km 0, 2,5 y 5.
+   PICTURE: el cerro (Chirripó) al amanecer con la silueta de una caminante; luego, sus fotos.
+   COLOUR and TYPE: blanco luminoso, verdes frescos de hoja nueva y un dorado de sol; Allura para el nombre, Nunito Sans para leer.
+   LAYOUT: una sola columna centrada, bandas a todo lo ancho separadas por curvas, como la invitación de referencia. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--bg:#ffffff;--card:#ffffff;--ink:#22382f;--soft:#56705f;
+--sage:#7cc79b;--deep:#23875b;--mist:#ecf8f1;--gold:#e8b44c;--line:#d7ecdf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(6vw,18px);position:relative}
+.wrap{max-width:720px;margin:0 auto;text-align:center}
+.script{font-family:Allura,cursive;font-weight:400;line-height:1.05;color:var(--deep)}
+h2.script{font-size:clamp(40px,7vw,56px);margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:700 14px/1 "Nunito Sans",sans-serif;letter-spacing:.04em;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--deep);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+
+/* entrada */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;color:#fff;text-align:center;padding:24px;transition:opacity .9s,transform .9s;overflow:hidden;background:#23875b}
+#gate.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#gate>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,110,72,.25) 0%,rgba(20,110,72,.35) 45%,rgba(18,95,62,.82) 100%)}
+#gate .box{position:relative;z-index:2;max-width:560px}
+.caps{font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:.42em;letter-spacing:.14em;vertical-align:.18em}
+#gate .kick{font-weight:700;letter-spacing:.28em;font-size:13px;text-transform:uppercase;opacity:0;animation:up 1s .2s forwards}
+#gate h1{font:400 clamp(72px,17vw,140px)/.95 Allura,cursive;margin:6px 0 10px;text-shadow:0 3px 24px rgba(10,60,40,.5);opacity:0;animation:up 1.2s .5s forwards}
+#gate p{color:#fff;margin:0 auto 28px;max-width:30ch;font-size:18px;text-shadow:0 1px 12px rgba(10,60,40,.6);opacity:0;animation:up 1s 1s forwards}
+#gate .row{opacity:0;animation:up 1s 1.4s forwards}
+#gate .songnote{margin-top:18px;font-size:14px;opacity:0;animation:up 1s 1.8s forwards;text-shadow:0 1px 10px rgba(10,60,40,.6)}
+#gate .btn.ghost{background:rgba(255,255,255,.92)}
+#gate .leaf{position:absolute;top:-40px;z-index:1;width:22px;height:22px;opacity:.85;animation:fall linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,110vh) rotate(360deg)}}
+#gate .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#music{position:fixed;top:14px;right:14px;z-index:10;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--deep);cursor:pointer;display:none}
+#music.on{display:grid;place-items:center}
+
+/* portada */
+.hero{min-height:min(100svh,860px);display:grid;place-items:center;text-align:center;color:#fff;padding:80px 18px 140px;position:relative;overflow:hidden;background:#7cc79b}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,110,72,.35),rgba(20,110,72,.55))}
+.hero .in{position:relative;max-width:640px}
+.hero .km{font-weight:700;letter-spacing:.3em;font-size:14px;color:#fff}
+.hero h1{font-family:Allura,cursive;font-weight:400;font-size:clamp(64px,15vw,128px);line-height:.95;margin:8px 0 6px;text-shadow:0 2px 20px rgba(20,90,60,.45)}
+.hero .rule{width:min(320px,70%);height:1px;background:rgba(255,255,255,.7);margin:14px auto 18px}
+.hero p{text-shadow:0 1px 10px rgba(20,90,60,.5);margin:0 auto;font-size:clamp(17px,2.4vw,20px);max-width:34ch}
+.verse{margin-top:22px;font-style:italic;color:#fff;text-shadow:0 1px 10px rgba(20,90,60,.5);font-size:16px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px}
+
+/* tres palabras */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}
+.trio div{position:relative;overflow:hidden;background:linear-gradient(155deg,#2a9a68,#5cc08a);color:#fff;border-radius:22px;padding:30px 14px 26px;box-shadow:0 14px 32px rgba(35,135,91,.28);transition:transform .3s}
+.trio div:hover{transform:translateY(-4px)}
+.trio div::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12);top:-50px;right:-40px}
+.trio svg{width:38px;height:38px;display:block;margin:0 auto 10px}
+.trio b{display:block;font:800 26px/1.1 "Nunito Sans",sans-serif;letter-spacing:.04em;margin-bottom:6px}
+.trio span{color:rgba(255,255,255,.92);font-size:15px}
+.trio div:nth-child(2){background:linear-gradient(155deg,#e2a93a,#f2c86a)}
+.trio div:nth-child(2) b,.trio div:nth-child(2) span{color:#4a3510}
+
+/* sendero */
+.trail{max-width:760px;margin:0 auto;position:relative;display:grid;gap:22px}
+.stop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;text-align:left}
+.mark{width:72px;height:72px;border-radius:50%;background:var(--card);border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;color:var(--deep);font-size:14px;line-height:1.1;text-align:center;position:relative;z-index:1}
+.trail::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;border-left:2px dashed var(--sage)}
+.stop h3{margin:6px 0 4px;font-size:20px;color:var(--deep)}
+.stop p{margin:0;color:var(--soft)}
+
+/* naz */
+.naz{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:center;text-align:left}
+.photo{aspect-ratio:4/5;border-radius:200px 200px 22px 22px;overflow:hidden;background:linear-gradient(160deg,var(--sage),var(--deep));display:grid;place-items:center;color:#fff;font-weight:600;border:6px solid var(--card);box-shadow:0 14px 40px rgba(40,60,52,.18)}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover;display:block}
+.letter p{margin:0 0 14px}
+.brand{color:var(--deep);font-weight:800;text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:3px;text-underline-offset:4px}
+.letter .hi{font:400 clamp(42px,7vw,58px)/1 Allura,cursive;color:var(--deep);margin-bottom:10px}
+.about{margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--mist)}
+.about h3{margin:0 0 6px;font-size:16px}
+.about p{margin:0}
+.about .song{margin-top:12px;color:var(--deep);font-weight:600}
+
+/* galería */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;max-width:1100px;margin:0 auto}
+.gal>figure{flex:0 0 min(78vw,300px);scroll-snap-align:center;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--sage),var(--deep));display:grid;place-items:center;color:#fff;font-size:15px}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover;display:block}
+.galnav{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--deep);font-size:20px;cursor:pointer}
+
+/* reglas */
+.rules{list-style:none;padding:0;margin:0 auto;max-width:600px;text-align:left;display:grid;gap:12px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.rules b{color:var(--deep)}
+
+/* formulario */
+form{max-width:560px;margin:0 auto;text-align:left;display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px)}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=tel]{font:16px "Nunito Sans",sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px}
+label.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
+label.opt input{margin-top:4px;accent-color:var(--deep);width:18px;height:18px;flex:none}
+label.opt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.err{color:#b4443a;font-size:14px;min-height:1em;margin:0}
+.done{display:none;text-align:center}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;text-align:left;background:var(--bg);border-radius:12px;padding:14px;font:15px/1.5 "Nunito Sans",sans-serif;border:1px solid var(--line)}
+footer{text-align:center;padding:48px 18px 60px;background:linear-gradient(160deg,#23875b,#54b880);color:#fff}
+footer .script{color:#fff;font-size:48px}
+@media(max-width:600px){.trio{grid-template-columns:minmax(0,1fr)}.naz{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#gate{transition:none}#gate *{animation:none!important;opacity:1!important}#gate .leaf{display:none}}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <video src="media/catarata.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="box">
+    <div class="kick">Bienvenida a</div>
+    <h1 id="gt">5K en <span class="caps">SILENCIO</span></h1>
+    <p>Tómate un momento. Respira. Esto es para ti.</p>
+    <div class="row">
+      <button class="btn" id="withMusic">Entrar con música</button>
+      <button class="btn ghost" id="noMusic">Entrar sin música</button>
+    </div>
+    <div class="songnote">Con música suena «Conmigo siempre va», una canción escrita por mí.</div>
+  </div>
+</div>
+<button id="music" aria-label="Pausar o reanudar la música">♪</button>
+<audio id="song" loop preload="none"></audio>
+
+<header class="hero">
+  <video class="bgv" src="media/montana.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="in">
+    <div class="km">5 KM · EN SILENCIO</div>
+    <h1>5K en <span class="caps">SILENCIO</span></h1>
+    <div class="rule"></div>
+    <p>Caminatas diarias de 5 kilómetros para estar contigo misma, con Dios y con la vida.</p>
+    <div class="verse">«Estad quietos, y conoced que yo soy Dios».<br>Salmo 46:10</div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C300 0 600 90 900 40 C1050 15 1130 30 1200 45 L1200 90 L0 90Z" fill="var(--bg)"/></svg>
+</header>
+
+<section class="band">
+  <div class="trio">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20c4-1 4-6 8-7s4-6 8-9"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/></svg><b>5 km</b><span>caminata diaria, a tu medida</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6v3l2 4H4l2-4V9a6 6 0 0 1 6-6z" opacity="0"/><path d="M5 12h14M8 8h8M10 16h4"/></svg><b>SILENCIO</b><span>no hace falta decir nada</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10z"/></svg><b>Tu ritmo</b><span>cada una en lo suyo</span></div>
+  </div>
+</section>
+
+<section class="band" id="naz">
+  <div class="naz">
+    <div class="photo" id="nazPhoto"><img src="media/naz-catarata.jpg" alt="Naz sonriendo frente a una catarata"></div>
+    <div class="letter">
+      <div class="hi">Hola, soy Naz</div>
+      <p>Soy de Costa Rica y actualmente vivo en Herradura de Rivas, Pérez Zeledón.</p>
+      <p><b class="brand">5K en SILENCIO</b> nace de mis caminatas en silencio con Dios y la vida. El silencio es parte de mi estilo de vida, así como lo es el compartir. El silencio no tiene por qué ser incómodo o sentirse aburrido; al contrario, es justo el espacio que Dios nos regala para llevar consciencia a nuestros pensamientos, a esas historias que nos contamos a nosotras mismas. El silencio es oración, es entrega.</p>
+      <p>Desde hace un tiempo camino 5 kilómetros todos los días. Esa es mi práctica, pero aquí cada una hace lo suyo: no tienen que ser 5 km ni tiene que ser todos los días. Al final, es un compromiso contigo misma.</p>
+      <p>Por eso, <b class="brand">5K en SILENCIO</b> es un espacio para ti y para mí, en compañía de Dios y de la vida. Un espacio donde se trabaja la mentalidad sin necesidad de decir una palabra, porque todo lo que crees que necesitas ya está dentro de ti.</p>
+      <div class="about">
+        <h3>Te comparto sobre mí</h3>
+        <p>Disfruto el compartir, pero también disfruto mucho el silencio, y si soy honesta mi batería social es como de un 10 %, jaja. Amo comer y cocinar. Me gusta muchísimo escribir. Me encanta compartir tiempo en familia: tengo dos hermanas y un hermano. Vivo con mi pareja, nuestra gatita y nuestra perrita.</p>
+        <p class="song">♪ La canción que suena de fondo, «Conmigo siempre va», es mía: la escribí yo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--mist)">
+  <div class="wrap">
+    <h2 class="script">Caminamos juntas, aunque no estemos juntas</h2>
+    <p class="sub">Yo camino mis 5 km todos los días desde hace un tiempo. Tú no tienes que hacerlo a diario: súmate cuando quieras, los días que te hagan sentir cómoda. El compromiso es contigo misma. Elige cómo:</p>
+  </div>
+  <div class="trail">
+    <div class="stop"><div class="mark">km<br>0</div><div><h3>Conmigo, en Pérez Zeledón, Costa Rica</h3><p>Salgo a caminar sin horario fijo. Aviso en el grupo cuando salgo y, si puedes, llegas y caminamos en silencio.</p></div></div>
+    <div class="stop"><div class="mark">km<br>2,5</div><div><h3>A tu hora</h3><p>¿No pudiste cuando yo salí? Camina más tarde. Tus 5 km cuentan igual.</p></div></div>
+    <div class="stop"><div class="mark">km<br>5</div><div><h3>Desde donde estés</h3><p>Otra ciudad, otro país. Haces tus 5 km en silencio donde vives y somos parte del mismo camino.</p></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="script">Lo único que te pido</h2>
+    <p class="sub">Lo demás lo vamos descubriendo en el camino.</p>
+  </div>
+  <ul class="rules">
+    <li><b>SILENCIO.</b> Un saludo y una despedida bastan. Si caminamos juntas, solo conversamos en las paradas.</li>
+    <li><b>Tu ritmo.</b> Puedes adelantarte, quedarte atrás o detenerte cuando quieras, sin explicar nada; solo avísalo. Y si necesitas ayuda o algo del grupo, comunícalo.</li>
+    <li><b>Cuando quieras.</b> No tienes que venir todos los días. Vienes cuando te haga bien, y nadie te pregunta por qué no viniste.</li>
+    <li><b>Comunidad exclusiva para mujeres.</b></li>
+  </ul>
+</section>
+
+<section class="band" style="background:var(--mist)">
+  <div class="wrap">
+    <h2 class="script">Mis caminatas</h2>
+    <p class="sub">Algunos pasos de estos días.</p>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Fotos y videos de las caminatas">
+    <figure><video src="media/sombrero.mp4" autoplay muted loop playsinline aria-label="Naz sonriendo con sombrero en la montaña"></video></figure><figure><img src="media/naz-saludo.jpg" alt="Naz saludando frente a la catarata" loading="lazy"></figure><figure><video src="media/roca.mp4" autoplay muted loop playsinline aria-label="Subiendo por las rocas del sendero"></video></figure><figure><video src="media/musgo.mp4" autoplay muted loop playsinline aria-label="Su mano sobre el musgo del sendero"></video></figure><figure><video src="media/cielo.mp4" autoplay muted loop playsinline aria-label="Cielo azul sobre las montañas"></video></figure><figure><img src="media/naz-sendero.jpg" alt="Naz caminando por el bosque" loading="lazy"></figure><figure><video src="media/luz.mp4" autoplay muted loop playsinline aria-label="El sendero con luz de la tarde"></video></figure><figure><video src="media/rio.mp4" autoplay muted loop playsinline aria-label="Naz junto al río"></video></figure><figure><video src="media/perrito.mp4" autoplay muted loop playsinline aria-label="Un perrito en el camino"></video></figure>
+  </div>
+  <div class="galnav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+</section>
+
+<section class="band" id="unete">
+  <div class="wrap">
+    <h2 class="script">¿Caminas conmigo?</h2>
+    <p class="sub">Déjame tus datos y te sumo al grupo de WhatsApp.</p>
+  </div>
+  <form id="f" novalidate>
+    <label class="f">Nombre<input type="text" id="nombre" autocomplete="name" required></label>
+    <label class="f">¿Cómo quieres que te llame?<span class="hint">Tu apodo o como te guste que te digan.</span><input type="text" id="apodo"></label>
+    <label class="f">Número de WhatsApp<span class="hint">Con el código de tu país, por ejemplo +506 8888 8888.</span><input type="tel" id="numero" autocomplete="tel" inputmode="tel" required></label>
+    <label class="f">Lugar<span class="hint">Tu ciudad, pueblo o zona.</span><input type="text" id="lugar" required></label>
+    <label class="f">País<input type="text" id="pais" autocomplete="country-name" required></label>
+    <fieldset>
+      <legend>¿Cómo vas a caminar?</legend>
+      <label class="opt"><input type="radio" name="modo" value="Estamos cerca: quiero caminar contigo cuando se pueda"><span><b>Estamos cerca</b><br><span class="hint">Quiero caminar contigo cuando se pueda.</span></span></label>
+      <label class="opt"><input type="radio" name="modo" value="Hago mis 5K por mi cuenta"><span><b>Por mi cuenta</b><br><span class="hint">Hago mis 5 km donde vivo o a otra hora.</span></span></label>
+    </fieldset>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Quiero sumarme</button>
+  </form>
+  <div class="done wrap" id="done">
+    <h2 class="script">¡Gracias por sumarte!</h2>
+    <p class="sub" id="doneMsg"></p>
+    <p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
+    <p class="hint">Si WhatsApp no se abre, copia tus datos y mándamelos:</p>
+    <pre id="txt"></pre>
+    <p><button class="btn ghost" id="copy" type="button">Copiar mis datos</button></p>
+  </div>
+</section>
+
+<footer>
+  <div class="script">5K en <span class="caps">SILENCIO</span></div>
+  <p>Cada quien a su ritmo. Cada quien consigo misma.</p>
+</footer>
+
+<script>
+{
+  // Número de WhatsApp de Naz, solo dígitos con código de país (ej. 5068888888). Vacío = falta.
+  const NAZ_WA = "50684714168";
+  // Archivo de la canción (MP3) cuando esté. Vacío = sin música.
+  const SONG = "media/conmigo-siempre-va.mp3";
+
+  const $ = id => document.getElementById(id);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cols = ["#a8e0b8", "#e8b44c", "#ffffff", "#7cc79b"];
+    for (let i = 0; i < 12; i++) {
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      l.setAttribute("viewBox", "0 0 24 24"); l.setAttribute("class", "leaf"); l.setAttribute("aria-hidden", "true");
+      l.innerHTML = '<path d="M12 2C6 6 4 12 6 20c8 0 13-6 12-15-2-1-4-2-6-3z" fill="' + cols[i % 4] + '"/>';
+      l.style.left = (Math.random() * 100) + "%";
+      l.style.animationDuration = (9 + Math.random() * 9) + "s";
+      l.style.animationDelay = (-Math.random() * 15) + "s";
+      const z = (14 + Math.random() * 18) + "px"; l.style.width = z; l.style.height = z;
+      document.getElementById("gate").appendChild(l);
+    }
+  }
+  const gate = $("gate"), song = $("song"), music = $("music");
+  if (SONG) song.src = SONG; else $("withMusic").style.display = "none";
+
+  const enter = withMusic => {
+    gate.classList.add("out");
+    if (withMusic && SONG) {
+      song.play().then(() => music.classList.add("on")).catch(() => {});
+    }
+  };
+  $("withMusic").addEventListener("click", () => enter(true));
+  $("noMusic").addEventListener("click", () => enter(false));
+  music.addEventListener("click", () => { if (song.paused) song.play().catch(() => {}); else song.pause(); });
+
+  const gal = $("gal");
+  const step = d => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 14), behavior: "smooth"});
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const modo = document.querySelector("input[name=modo]:checked");
+    const faltan = [];
+    if (!v("nombre")) faltan.push("tu nombre");
+    if (v("numero").replace(/\D/g, "").length < 7) faltan.push("tu número con código de país");
+    if (!v("lugar")) faltan.push("tu lugar");
+    if (!v("pais")) faltan.push("tu país");
+    if (!modo) faltan.push("cómo vas a caminar");
+    if (faltan.length) { $("err").textContent = "Falta " + faltan.join(", ") + "."; return; }
+    $("err").textContent = "";
+    const texto = "Hola, Naz. Quiero sumarme a 5K en SILENCIO.\n" +
+      "Nombre: " + v("nombre") + "\n" +
+      "Me puedes llamar: " + (v("apodo") || v("nombre")) + "\n" +
+      "Número: " + v("numero") + "\n" +
+      "Lugar: " + v("lugar") + "\n" +
+      "País: " + v("pais") + "\n" +
+      "Cómo voy a caminar: " + modo.value;
+    $("txt").textContent = texto;
+    $("doneMsg").textContent = "Toca el botón para mandarme tus datos por WhatsApp, " + (v("apodo") || v("nombre")) + ".";
+    const wa = $("wa");
+    if (NAZ_WA) wa.href = "https://wa.me/" + NAZ_WA + "?text=" + encodeURIComponent(texto);
+    else { wa.removeAttribute("href"); wa.style.opacity = ".5"; wa.textContent = "WhatsApp (falta el número de Naz)"; }
+    $("f").style.display = "none";
+    $("done").classList.add("on");
+    $("done").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  $("copy").addEventListener("click", () => {
+    navigator.clipboard.writeText($("txt").textContent)
+      .then(() => { $("copy").textContent = "Copiado"; })
+      .catch(() => { $("copy").textContent = "Selecciona el texto y cópialo"; });
+  });
+}
+</script>
+</body>
+</html>
